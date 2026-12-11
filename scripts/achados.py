@@ -91,6 +91,22 @@ def main() -> int:
     print(f"  média por dia útil: {util:.0f} chamados")
     print(f"  média por dia de fim de semana: {fds:.0f} chamados")
     print(f"  razão dia útil / fim de semana: {util / fds:.1f}".replace(".", ","))
+    print()
+
+    # contexto do pipeline citado nas decisões técnicas
+    print("Contexto do pipeline")
+    for ano, linhas in con.execute("SELECT ano, linhas FROM meta_ingestao ORDER BY ano").fetchall():
+        print(f"  bronze {ano}: {n(linhas)} linhas")
+    bronze_total, versoes, silver_total = um(
+        "SELECT linhas_bronze, removidas_versao_antiga, linhas_silver FROM meta_silver"
+    )
+    print(f"  bronze total: {n(bronze_total)} linhas")
+    print(f"  versões antigas removidas na silver: {n(versoes)}")
+    print(f"  silver após deduplicação: {n(silver_total)} linhas")
+    (antigos,) = um("SELECT fora_escopo_antigos FROM meta_gold")
+    print(f"  chamados anteriores a 2024 fora da gold: {n(antigos)}")
+    (com_coord,) = um("SELECT avg((latitude IS NOT NULL)::INT) FROM fato_chamado")
+    print(f"  chamados da fato com coordenada válida: {pct(com_coord)}")
     return 0
 
 
