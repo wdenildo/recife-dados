@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "result": {
+    "name": "conjunto-ficticio-de-teste",
+    "license_id": "odc-odbl",
+    "resources": [
+      {"id": "r-2026", "name": "2026 - Chamados de teste", "format": "CSV", "state": "active",
+       "url": "https://ckan.exemplo.test/download/156_teste_2026.csv",
+       "last_modified": "2026-03-20T10:00:00.000000", "hash": ""},
+      {"id": "r-2025-v1", "name": "2025 - Chamados de teste", "format": "CSV", "state": "active",
+       "url": "https://ckan.exemplo.test/download/2025-versao-antiga.csv",
+       "last_modified": "2025-09-01T08:00:00.000000", "hash": ""},
+      {"id": "r-2025-v2", "name": "2025 - Chamados de teste", "format": "CSV", "state": "active",
+       "url": "https://ckan.exemplo.test/download/2025-chamados-teste.csv",
+       "last_modified": "2026-01-05T08:00:00.000000", "hash": ""},
+      {"id": "r-2024", "name": "2024 - Chamados de teste", "format": "CSV", "state": "active",
+       "url": "https://ckan.exemplo.test/download/2024-fora-do-ar.csv",
+       "last_modified": "2025-01-10T08:00:00.000000", "hash": ""},
+      {"id": "r-2023", "name": "2023 - Chamados de teste", "format": "CSV", "state": "active",
+       "url": "https://ckan.exemplo.test/download/2023.csv",
+       "last_modified": "2024-01-10T08:00:00.000000", "hash": ""},
+      {"id": "r-dic", "name": "Dicionário de dados 2025", "format": "PDF", "state": "active",
+       "url": "https://ckan.exemplo.test/download/dicionario.pdf",
+       "last_modified": "2026-01-05T08:00:00.000000", "hash": ""}
+    ]
+  }
+}
