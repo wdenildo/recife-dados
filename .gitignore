@@ -1,0 +1,24 @@
+# dados (só a pasta fica versionada)
+data/*
+!data/.gitkeep
+
+# ambiente
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# editores e sistema
+.vscode/
+.idea/
+.DS_Store
+.streamlit/secrets.toml
