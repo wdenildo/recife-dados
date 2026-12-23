@@ -2,7 +2,9 @@
 
 Sou Wdenildo Júnior, analista de dados no Recife. Este projeto pega os chamados da central 156 da Emlurb no Portal de Dados Abertos da prefeitura e leva até um painel. No caminho passa por bronze, silver e gold em DuckDB, com testes e checagens de qualidade.
 
-![Visão geral do painel](docs/painel-visao-geral.png)
+**[Abrir o painel interativo](https://wdenildo.github.io/recife-dados/)**: filtre por período, região, bairro e tipo de serviço, no computador ou no celular.
+
+[![Abertura do painel interativo](site/previa.png)](https://wdenildo.github.io/recife-dados/)
 
 ## O problema
 
@@ -162,10 +164,10 @@ Dias até a última situação: mediana de dias até a última situação por se
 A pasta `site/` é um painel em HTML, CSS e JavaScript puro, sem framework, sem CDN e sem rastreamento, pensado para abrir por link no celular ou no computador. Ele baixa `site/dados/chamados.bin` e `site/dados/dimensoes.json` (gerados por `scripts/exportar_painel.py` a partir da gold) e recalcula tudo no navegador a cada filtro.
 
 - Filtros por período, RPA, bairro e tipo de serviço, combináveis, com o estado na URL (`?de=2025-01&ate=2025-12&rpa=6&bairro=boa-viagem&grupo=drenagem`). Clicar numa barra também filtra.
-- Gráficos desenhados à mão em SVG e HTML, cada um com o tamanho da amostra e tabela equivalente. Todos seguem todos os filtros: com grupo, RPA ou bairro escolhido, o gráfico daquele filtro mostra só os itens escolhidos, com os números do recorte.
+- Gráficos em SVG e HTML, sem biblioteca, cada um com o tamanho da amostra e tabela equivalente. Todos seguem todos os filtros: com grupo, RPA ou bairro escolhido, o gráfico daquele filtro mostra só os itens escolhidos, com os números do recorte.
 - Só caminhos relativos, para funcionar no subcaminho `/recife-dados/` do GitHub Pages.
 
-O painel será publicado no GitHub Pages; a pasta `site/` é o conteúdo publicado.
+Publicado no GitHub Pages em https://wdenildo.github.io/recife-dados/; a pasta `site/` é o conteúdo publicado.
 
 ```bash
 make painel-web   # gera os dados e serve em http://localhost:8600/recife-dados/
