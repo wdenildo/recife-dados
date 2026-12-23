@@ -92,7 +92,8 @@ if not GOLD.exists():
 st.title("Chamados do 156 da Emlurb no Recife")
 st.caption(
     "Pedidos de limpeza urbana, iluminação, drenagem, pavimentação e outros serviços "
-    "registrados na central 156. O que a população pede, onde, e quanto tempo leva."
+    "registrados na central 156. O que a população pede, onde, e quantos dias passam "
+    "até a última mudança de situação registrada."
 )
 
 anos_disp = consulta("SELECT DISTINCT ano FROM dim_data WHERE ano IS NOT NULL ORDER BY 1")[
@@ -137,8 +138,8 @@ k2.metric("Atendidos", f"{kpi['pct_atendidos']:.1%}".replace(".", ","))
 k3.metric("Mediana até a última situação", f"{kpi['mediana']:.0f} dias")
 k4.metric("Período", f"{kpi['inicio']:%d/%m/%y} a {kpi['fim']:%d/%m/%y}")
 
-aba_geral, aba_bairros, aba_tempo = st.tabs(
-    ["Visão geral", "Bairros e RPAs", "Tempo de atendimento"]
+aba_geral, aba_bairros, aba_dias = st.tabs(
+    ["Visão geral", "Bairros e RPAs", "Dias até a última situação"]
 )
 
 # ---------------------------------------------------------------- visão geral
@@ -331,15 +332,15 @@ with aba_bairros:
     fig.update_yaxes(showgrid=False)
     st.plotly_chart(estilo(fig, 330, legenda=True), width="stretch")
 
-# ------------------------------------------------------- tempo de atendimento
-with aba_tempo:
-    st.subheader("Tempo mediano até a última situação, por serviço")
+# ------------------------------------------------- dias até a última situação
+with aba_dias:
+    st.subheader("Mediana de dias até a última situação, por serviço")
     st.caption(
-        "Só chamados atendidos. A fonte informa a data da última mudança de situação, "
-        "que não é necessariamente a data em que o serviço foi concluído. "
+        "Só chamados atendidos. A coluna DATA_ULT_SITUACAO é a data da última mudança "
+        "de situação, não a data de conclusão do serviço. "
         "Serviços com pelo menos 100 chamados atendidos no filtro."
     )
-    tempo = consulta(
+    dias = consulta(
         f"""
         SELECT s.servico, s.grupo_servico,
                count(*) AS atendidos,
@@ -351,31 +352,34 @@ with aba_tempo:
         """,
         params,
     )
-    if tempo.empty:
+    if dias.empty:
         st.info("Poucos chamados atendidos para calcular medianas com esse filtro.")
     else:
-        tempo = tempo.iloc[::-1]
+        dias = dias.iloc[::-1]
         fig = go.Figure(
             go.Bar(
-                x=tempo["mediana"],
-                y=tempo["servico"].str.capitalize(),
+                x=dias["mediana"],
+                y=dias["servico"].str.capitalize(),
                 orientation="h",
                 marker_color=AZUL,
-                text=[f"{v:.0f} d" for v in tempo["mediana"]],
+                text=[f"{v:.0f} d" for v in dias["mediana"]],
                 textposition="outside",
-                customdata=tempo[["grupo_servico", "atendidos", "p90"]],
+                customdata=dias[["grupo_servico", "atendidos", "p90"]],
                 hovertemplate="%{y}<br>%{customdata[0]}<br>mediana: %{x:.0f} dias"
-                "<br>90% em até %{customdata[2]:.0f} dias"
+                " até a última situação"
+                "<br>90% chegaram à última situação em até %{customdata[2]:.0f} dias"
                 "<br>%{customdata[1]:,.0f} atendidos<extra></extra>",
             )
         )
-        fig.update_xaxes(showgrid=True, gridcolor=GRADE, title="dias (mediana)")
+        fig.update_xaxes(
+            showgrid=True, gridcolor=GRADE, title="dias até a última situação (mediana)"
+        )
         fig.update_yaxes(showgrid=False)
         st.plotly_chart(estilo(fig, 620), width="stretch")
 
         with st.expander("Ver tabela"):
             st.dataframe(
-                tempo.iloc[::-1].rename(
+                dias.iloc[::-1].rename(
                     columns={
                         "servico": "Serviço",
                         "grupo_servico": "Grupo",

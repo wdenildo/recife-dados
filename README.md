@@ -153,9 +153,26 @@ Bairros e RPAs: os 15 bairros com mais chamados, empilhados por grupo de serviç
 
 ![Bairros e RPAs](docs/painel-bairros.png)
 
-Tempo de atendimento: mediana de dias até a última situação por serviço, só atendidos e só serviços com pelo menos 100 chamados atendidos no filtro.
+Dias até a última situação: mediana de dias até a última situação por serviço, só atendidos e só serviços com pelo menos 100 chamados atendidos no filtro. A coluna `DATA_ULT_SITUACAO` é a data da última mudança de situação, não a de conclusão do serviço.
 
-![Tempo de atendimento](docs/painel-tempo-atendimento.png)
+![Dias até a última situação](docs/painel-dias-ultima-situacao.png)
+
+## Painel web estático
+
+A pasta `site/` é um painel em HTML, CSS e JavaScript puro, sem framework, sem CDN e sem rastreamento, pensado para abrir por link no celular ou no computador. Ele baixa `site/dados/chamados.bin` e `site/dados/dimensoes.json` (gerados por `scripts/exportar_painel.py` a partir da gold) e recalcula tudo no navegador a cada filtro.
+
+- Filtros por período, RPA, bairro e tipo de serviço, combináveis, com o estado na URL (`?de=2025-01&ate=2025-12&rpa=6&bairro=boa-viagem&grupo=drenagem`). Clicar numa barra também filtra.
+- Gráficos desenhados à mão em SVG e HTML, cada um com o tamanho da amostra e tabela equivalente. Todos seguem todos os filtros: com grupo, RPA ou bairro escolhido, o gráfico daquele filtro mostra só os itens escolhidos, com os números do recorte.
+- Só caminhos relativos, para funcionar no subcaminho `/recife-dados/` do GitHub Pages.
+
+O painel será publicado no GitHub Pages; a pasta `site/` é o conteúdo publicado.
+
+```bash
+make painel-web   # gera os dados e serve em http://localhost:8600/recife-dados/
+npm test          # testes do núcleo de cálculo e do estado dos filtros (node:test)
+```
+
+Módulos: `dados.js` (decodificar, filtrar, resumir), `estado.js` (filtros e URL), `recorte.js` (o que cada gráfico mostra em cada recorte e as frases de leitura), `graficos.js` (desenho), `formato.js` (números em pt-BR) e `painel.js` (tela).
 
 ## Próximos passos
 

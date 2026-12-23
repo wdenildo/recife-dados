@@ -22,7 +22,7 @@ DOCS = RAIZ / "docs"
 PRINTS = [
     ("Visão geral", "painel-visao-geral.png"),
     ("Bairros e RPAs", "painel-bairros.png"),
-    ("Tempo de atendimento", "painel-tempo-atendimento.png"),
+    ("Dias até a última situação", "painel-dias-ultima-situacao.png"),
 ]
 
 CSS_LIMPO = """
