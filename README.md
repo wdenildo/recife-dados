@@ -75,7 +75,7 @@ make clean       # apaga data/ (menos o .gitkeep) e os caches
 
 Para os prints é preciso instalar o navegador do Playwright uma vez: `uv run playwright install chromium`.
 
-O CI (`.github/workflows/ci.yml`) roda ruff e os testes que não precisam de internet. Os testes de qualidade da gold real pulam sozinhos quando a gold não existe.
+Para validar sem internet, `uv run pytest -q -m "not gold"` roda os testes que não dependem da base real. Os testes de qualidade da gold pulam sozinhos quando a gold não existe.
 
 ## Estrutura
 
