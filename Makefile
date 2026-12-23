@@ -1,8 +1,10 @@
-.PHONY: setup bronze silver gold checks test lint format all dashboard prints achados clean
+.PHONY: setup bronze silver gold checks test lint format all dashboard prints achados painel-dados painel-web clean
 
 UV ?= uv
 RUN = $(UV) run
 PORTA ?= 8599
+PORTA_WEB ?= 8600
+PAINEL_LOCAL ?= /tmp/painel-local
 
 setup:
 	$(UV) sync
@@ -37,6 +39,18 @@ dashboard:
 
 achados:
 	$(RUN) python scripts/achados.py
+
+# dados do painel web estático (site/dados), lidos só da gold
+painel-dados:
+	$(RUN) python scripts/exportar_painel.py
+
+# painel web servido no subcaminho /recife-dados/, como fica publicado
+painel-web: painel-dados
+	rm -rf $(PAINEL_LOCAL)
+	mkdir -p $(PAINEL_LOCAL)/recife-dados
+	cp -R site/. $(PAINEL_LOCAL)/recife-dados/
+	@echo "Painel em http://localhost:$(PORTA_WEB)/recife-dados/"
+	$(RUN) python -m http.server $(PORTA_WEB) --bind 127.0.0.1 --directory $(PAINEL_LOCAL)
 
 # precisa do chromium do playwright: uv run playwright install chromium
 prints:

@@ -2,15 +2,34 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
+import sys
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
 from recife156 import bronze
-from recife156.config import PACKAGE_SHOW_URL, Caminhos
+from recife156.config import PACKAGE_SHOW_URL, RAIZ_PROJETO, Caminhos
 
 FIXTURES = Path(__file__).parent / "fixtures"
+
+
+@pytest.fixture(scope="session")
+def exportador() -> ModuleType:
+    """scripts/exportar_painel.py carregado como módulo (scripts/ não é pacote)."""
+    nome = "exportar_painel"
+    if nome in sys.modules:
+        return sys.modules[nome]
+    spec = importlib.util.spec_from_file_location(
+        nome, RAIZ_PROJETO / "scripts" / "exportar_painel.py"
+    )
+    assert spec is not None and spec.loader is not None
+    modulo = importlib.util.module_from_spec(spec)
+    sys.modules[nome] = modulo  # as dataclasses do script procuram o módulo aqui
+    spec.loader.exec_module(modulo)
+    return modulo
 
 
 class PortalFalso:

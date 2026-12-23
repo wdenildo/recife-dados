@@ -1,0 +1,592 @@
+{
+  "versao": 1,
+  "meses": [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+  ],
+  "mes_parcial": "2026-06",
+  "periodo": {
+    "inicio": "2024-01-01",
+    "fim": "2026-06-19"
+  },
+  "bairros": [
+    {
+      "nome": "Aflitos",
+      "rpa": 3
+    },
+    {
+      "nome": "Afogados",
+      "rpa": 5
+    },
+    {
+      "nome": "Água Fria",
+      "rpa": 2
+    },
+    {
+      "nome": "Alto do Mandu / Sítio Grande",
+      "rpa": 3
+    },
+    {
+      "nome": "Alto José Bonifácio",
+      "rpa": 3
+    },
+    {
+      "nome": "Alto José do Pinho",
+      "rpa": 3
+    },
+    {
+      "nome": "Alto Santa Terezinha",
+      "rpa": 2
+    },
+    {
+      "nome": "Apipucos",
+      "rpa": 3
+    },
+    {
+      "nome": "Areias",
+      "rpa": 5
+    },
+    {
+      "nome": "Arruda",
+      "rpa": 2
+    },
+    {
+      "nome": "Bairro não informado",
+      "rpa": 1
+    },
+    {
+      "nome": "Barro",
+      "rpa": 5
+    },
+    {
+      "nome": "Beberibe",
+      "rpa": 2
+    },
+    {
+      "nome": "Boa Viagem",
+      "rpa": 6
+    },
+    {
+      "nome": "Boa Vista",
+      "rpa": 1
+    },
+    {
+      "nome": "Bomba do Hemetério",
+      "rpa": 2
+    },
+    {
+      "nome": "Bongi",
+      "rpa": 5
+    },
+    {
+      "nome": "Brasília Teimosa",
+      "rpa": 6
+    },
+    {
+      "nome": "Brejo da Guabiraba",
+      "rpa": 3
+    },
+    {
+      "nome": "Brejo de Beberibe",
+      "rpa": 3
+    },
+    {
+      "nome": "Cabanga",
+      "rpa": 1
+    },
+    {
+      "nome": "Caçote",
+      "rpa": 5
+    },
+    {
+      "nome": "Cajueiro",
+      "rpa": 2
+    },
+    {
+      "nome": "Campina do Barreto",
+      "rpa": 2
+    },
+    {
+      "nome": "Campo Grande",
+      "rpa": 2
+    },
+    {
+      "nome": "Casa Amarela",
+      "rpa": 3
+    },
+    {
+      "nome": "Casa Forte",
+      "rpa": 3
+    },
+    {
+      "nome": "Caxangá",
+      "rpa": 4
+    },
+    {
+      "nome": "Cidade Universitária",
+      "rpa": 4
+    },
+    {
+      "nome": "Coelhos",
+      "rpa": 1
+    },
+    {
+      "nome": "Cohab / Ibura de Cima",
+      "rpa": 6
+    },
+    {
+      "nome": "Coqueiral",
+      "rpa": 5
+    },
+    {
+      "nome": "Cordeiro",
+      "rpa": 4
+    },
+    {
+      "nome": "Córrego do Jenipapo",
+      "rpa": 3
+    },
+    {
+      "nome": "Curado",
+      "rpa": 5
+    },
+    {
+      "nome": "Derby",
+      "rpa": 3
+    },
+    {
+      "nome": "Dois Irmãos",
+      "rpa": 3
+    },
+    {
+      "nome": "Dois Unidos",
+      "rpa": 2
+    },
+    {
+      "nome": "Encruzilhada",
+      "rpa": 2
+    },
+    {
+      "nome": "Engenho do Meio",
+      "rpa": 4
+    },
+    {
+      "nome": "Espinheiro",
+      "rpa": 3
+    },
+    {
+      "nome": "Estância",
+      "rpa": 5
+    },
+    {
+      "nome": "Fundão",
+      "rpa": 2
+    },
+    {
+      "nome": "Graças",
+      "rpa": 3
+    },
+    {
+      "nome": "Guabiraba",
+      "rpa": 3
+    },
+    {
+      "nome": "Hipódromo",
+      "rpa": 2
+    },
+    {
+      "nome": "Ibura",
+      "rpa": 6
+    },
+    {
+      "nome": "Ilha do Leite",
+      "rpa": 1
+    },
+    {
+      "nome": "Ilha do Retiro",
+      "rpa": 4
+    },
+    {
+      "nome": "Ilha Joana Bezerra",
+      "rpa": 1
+    },
+    {
+      "nome": "Imbiribeira",
+      "rpa": 6
+    },
+    {
+      "nome": "Indefinido",
+      "rpa": 1
+    },
+    {
+      "nome": "Ipsep",
+      "rpa": 6
+    },
+    {
+      "nome": "Iputinga",
+      "rpa": 4
+    },
+    {
+      "nome": "Jaqueira",
+      "rpa": 3
+    },
+    {
+      "nome": "Jardim São Paulo",
+      "rpa": 5
+    },
+    {
+      "nome": "Jiquiá",
+      "rpa": 5
+    },
+    {
+      "nome": "Jordão",
+      "rpa": 6
+    },
+    {
+      "nome": "Linha do Tiro",
+      "rpa": 2
+    },
+    {
+      "nome": "Macaxeira",
+      "rpa": 3
+    },
+    {
+      "nome": "Madalena",
+      "rpa": 4
+    },
+    {
+      "nome": "Mangabeira",
+      "rpa": 3
+    },
+    {
+      "nome": "Mangueira",
+      "rpa": 5
+    },
+    {
+      "nome": "Monteiro",
+      "rpa": 3
+    },
+    {
+      "nome": "Morro da Conceição",
+      "rpa": 3
+    },
+    {
+      "nome": "Mustardinha",
+      "rpa": 5
+    },
+    {
+      "nome": "Nova Descoberta",
+      "rpa": 3
+    },
+    {
+      "nome": "Paissandu",
+      "rpa": 1
+    },
+    {
+      "nome": "Parnamirim",
+      "rpa": 3
+    },
+    {
+      "nome": "Passarinho",
+      "rpa": 3
+    },
+    {
+      "nome": "Pau-Ferro",
+      "rpa": 3
+    },
+    {
+      "nome": "Peixinhos",
+      "rpa": 2
+    },
+    {
+      "nome": "Pina",
+      "rpa": 6
+    },
+    {
+      "nome": "Poço da Panela",
+      "rpa": 3
+    },
+    {
+      "nome": "Ponto de Parada",
+      "rpa": 2
+    },
+    {
+      "nome": "Porto da Madeira",
+      "rpa": 2
+    },
+    {
+      "nome": "Prado",
+      "rpa": 4
+    },
+    {
+      "nome": "Recife",
+      "rpa": 1
+    },
+    {
+      "nome": "Rosarinho",
+      "rpa": 2
+    },
+    {
+      "nome": "San Martin",
+      "rpa": 5
+    },
+    {
+      "nome": "Sancho",
+      "rpa": 5
+    },
+    {
+      "nome": "Santana",
+      "rpa": 3
+    },
+    {
+      "nome": "Santo Amaro",
+      "rpa": 1
+    },
+    {
+      "nome": "Santo Antônio",
+      "rpa": 1
+    },
+    {
+      "nome": "São José",
+      "rpa": 1
+    },
+    {
+      "nome": "Sítio dos Pintos / São Brás",
+      "rpa": 3
+    },
+    {
+      "nome": "Soledade",
+      "rpa": 1
+    },
+    {
+      "nome": "Tamarineira",
+      "rpa": 3
+    },
+    {
+      "nome": "Tejipió",
+      "rpa": 5
+    },
+    {
+      "nome": "Torre",
+      "rpa": 4
+    },
+    {
+      "nome": "Torreão",
+      "rpa": 2
+    },
+    {
+      "nome": "Torrões",
+      "rpa": 4
+    },
+    {
+      "nome": "Totó",
+      "rpa": 5
+    },
+    {
+      "nome": "Várzea",
+      "rpa": 4
+    },
+    {
+      "nome": "Vasco da Gama",
+      "rpa": 3
+    },
+    {
+      "nome": "Zumbi",
+      "rpa": 4
+    }
+  ],
+  "rpas": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "grupos": [
+    {
+      "nome": "Iluminação pública",
+      "original": "ILUMINACAO PUBLICA"
+    },
+    {
+      "nome": "Limpeza urbana",
+      "original": "LIMPEZA URBANA"
+    },
+    {
+      "nome": "Arborização",
+      "original": "ARBORIZACAO"
+    },
+    {
+      "nome": "Drenagem",
+      "original": "DRENAGEM"
+    },
+    {
+      "nome": "Pavimentação",
+      "original": "PAVIMENTACAO"
+    },
+    {
+      "nome": "Denúncias",
+      "original": "DENUNCIAS"
+    },
+    {
+      "nome": "Manutenção urbana",
+      "original": "MANUT. URBANA"
+    },
+    {
+      "nome": "Fiscalização urbana",
+      "original": "FISCALIZACAO URBANA"
+    },
+    {
+      "nome": "Coleta urbana",
+      "original": "COLETA URBANA"
+    },
+    {
+      "nome": "Praças",
+      "original": "PRACAS"
+    },
+    {
+      "nome": "Escadaria",
+      "original": "ESCADARIA"
+    },
+    {
+      "nome": "Macrodrenagem",
+      "original": "MACRODRENAGEM"
+    },
+    {
+      "nome": "Projetos",
+      "original": "PROJETOS"
+    },
+    {
+      "nome": "Poste",
+      "original": "POSTE"
+    },
+    {
+      "nome": "Ação educativa",
+      "original": "ACAO EDUCATIVA"
+    },
+    {
+      "nome": "Sementeira",
+      "original": "SEMENTEIRA"
+    },
+    {
+      "nome": "Planejamento de limpeza urbana",
+      "original": "PLANEJAMENTO DE LIMPEZA URBANA"
+    },
+    {
+      "nome": "Coleta seletiva",
+      "original": "COLETA SELETIVA"
+    },
+    {
+      "nome": "Iluminação provisória",
+      "original": "ILUMINACAO PROVISORIA"
+    },
+    {
+      "nome": "Denúncia de veículo",
+      "original": "DENUNCIA VEICULO"
+    },
+    {
+      "nome": "Reposição de placas",
+      "original": "REPOSICAO DE PLACAS"
+    },
+    {
+      "nome": "Semáforos",
+      "original": "SEMAFOROS"
+    },
+    {
+      "nome": "Calçadas e árvores",
+      "original": "CALCADAS ARVORES"
+    },
+    {
+      "nome": "Conservação",
+      "original": "CONSERVACAO"
+    },
+    {
+      "nome": "Luminárias",
+      "original": "LUMINARIAS"
+    }
+  ],
+  "situacoes": [
+    {
+      "nome": "Cadastrada",
+      "atendida": false,
+      "ordem": 1
+    },
+    {
+      "nome": "Em preparação",
+      "atendida": false,
+      "ordem": 2
+    },
+    {
+      "nome": "Em execução",
+      "atendida": false,
+      "ordem": 3
+    },
+    {
+      "nome": "Com pendência",
+      "atendida": false,
+      "ordem": 4
+    },
+    {
+      "nome": "Em fiscalização",
+      "atendida": false,
+      "ordem": 5
+    },
+    {
+      "nome": "Em monitoramento",
+      "atendida": false,
+      "ordem": 6
+    },
+    {
+      "nome": "Atendida",
+      "atendida": true,
+      "ordem": 7
+    },
+    {
+      "nome": "Não informado",
+      "atendida": false,
+      "ordem": 99
+    }
+  ],
+  "tratamento": {
+    "linhas_bronze": 283960,
+    "versoes_antigas_removidas": 3420,
+    "linhas_silver": 280540,
+    "fora_escopo_antigos": 17129,
+    "linhas_gold": 263411
+  },
+  "fonte": {
+    "nome": "Portal de Dados Abertos da Prefeitura do Recife, Central de Atendimento de Serviços da Emlurb 156",
+    "url": "https://dados.recife.pe.gov.br/dataset/central-de-atendimento-de-servicos-da-emlurb-156",
+    "licenca": "ODbL",
+    "licenca_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "baixado_em": "2026-12-11"
+  }
+}
