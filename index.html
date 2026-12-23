@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Chamados do 156 da Emlurb no Recife: painel de dados abertos</title>
+  <meta name="description" content="Painel interativo com 263.411 chamados da Central 156 da Emlurb (Recife), de janeiro de 2024 a junho de 2026: atendidos e em aberto por mês, serviço, bairro e RPA, e dias até a última situação.">
+  <meta name="author" content="Wdenildo Júnior">
+  <meta name="theme-color" content="#061B21">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="75,6% atendidos no geral. Dois serviços, dois retratos.">
+  <meta property="og:description" content="Chamados do 156 da Emlurb no Recife, de 2024 a 2026: iluminação pública com 97,3% atendidos, drenagem com 78,7% em aberto. Painel interativo com dados abertos da prefeitura.">
+  <meta property="og:site_name" content="recife-dados">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fontes/Sora-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="./fontes/Manrope-VariableFont_wght.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="./dados/dimensoes.json" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="./dados/chamados.bin" as="fetch" crossorigin="anonymous">
+  <link rel="stylesheet" href="./css/painel.css">
+  <script type="module" src="./js/painel.js"></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para os gráficos</a>
+
+  <header class="abertura" id="abertura">
+    <div class="envelope">
+      <div class="abertura-topo">
+        <p class="rotulo">Chamados do 156 da Emlurb, Recife</p>
+        <p class="selo">Dados abertos, Recife</p>
+      </div>
+
+      <h1 class="manchete"><span class="destaque" id="manchete-pct">75,6%</span> atendidos no geral. Dois serviços, dois retratos.</h1>
+
+      <p class="aviso-recorte" id="aviso-recorte" hidden>
+        Você está vendo um recorte filtrado: os números abaixo mudaram
+        <span id="aviso-recorte-detalhe"></span>
+      </p>
+
+      <div class="servicos">
+        <article class="servico servico-iluminacao" id="servico-iluminacao" aria-labelledby="t-iluminacao">
+          <h2 class="servico-nome" id="t-iluminacao">Iluminação pública</h2>
+          <div class="servico-corpo">
+            <p class="servico-total"><span class="numero-grande">121.577</span> chamados</p>
+            <p class="servico-parte">46,2% do total</p>
+            <div class="barra-servico" role="img" aria-label="97,3% atendidos e 2,7% em aberto">
+              <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="seg-atendido" x="0" y="0" width="97.3" height="10"/><rect class="seg-aberto" x="97.3" y="0" width="2.7" height="10"/></svg>
+            </div>
+            <p class="servico-legenda"><span class="leg-atendido"><strong>97,3%</strong> atendidos</span><span class="leg-aberto"><strong>2,7%</strong> em aberto</span></p>
+          </div>
+        </article>
+
+        <article class="servico servico-drenagem" id="servico-drenagem" aria-labelledby="t-drenagem">
+          <h2 class="servico-nome" id="t-drenagem">Drenagem</h2>
+          <div class="servico-corpo">
+            <p class="servico-total"><span class="numero-grande">22.834</span> chamados</p>
+            <p class="servico-parte">8,7% do total</p>
+            <div class="barra-servico" role="img" aria-label="21,3% atendidos e 78,7% em aberto">
+              <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="seg-atendido" x="0" y="0" width="21.3" height="10"/><rect class="seg-aberto" x="21.3" y="0" width="78.7" height="10"/></svg>
+            </div>
+            <p class="servico-legenda"><span class="leg-atendido"><strong>21,3%</strong> atendidos</span><span class="leg-aberto"><strong>78,7%</strong> em aberto</span></p>
+          </div>
+        </article>
+      </div>
+
+      <p class="faixa-geral">
+        <span class="principal"><span id="geral-rotulo">Geral</span>: <strong id="geral-pct">75,6%</strong> atendidos</span>
+        <span>sem iluminação pública: <strong id="sem-ilum-pct">57,1%</strong></span>
+      </p>
+
+      <p class="nota-abertura">Atendida é a situação registrada na base, não prova de que o serviço foi concluído na rua.</p>
+      <p class="contexto">Chamados abertos de <span data-periodo="inicio">01/01/2024</span> a <span data-periodo="fim">19/06/2026</span>, <span data-base="total">263.411</span> chamados.</p>
+    </div>
+  </header>
+
+  <section class="filtros" id="filtros" aria-labelledby="t-filtros" hidden>
+    <div class="envelope filtros-interno">
+      <div class="filtros-cabeca">
+        <h2 class="rotulo" id="t-filtros">Filtros</h2>
+        <p class="resumo-recorte" id="resumo-recorte" tabindex="-1">Mostrando <strong>263.411</strong> chamados (100,0% da base)</p>
+        <button type="button" class="botao-texto botao-alternar" id="alternar-filtros" aria-expanded="true" aria-controls="filtros-controles">Fechar filtros</button>
+      </div>
+
+      <div class="filtros-controles" id="filtros-controles">
+        <fieldset class="controle controle-periodo">
+          <legend>Período de abertura</legend>
+          <div class="periodo-linha">
+            <label class="campo-mes" for="filtro-de">De <select id="filtro-de"></select></label>
+            <label class="campo-mes" for="filtro-ate">até <select id="filtro-ate"></select></label>
+          </div>
+          <div class="atalhos" id="atalhos-ano" role="group" aria-label="Atalhos de período por ano"></div>
+        </fieldset>
+
+        <fieldset class="controle">
+          <legend>Região (RPA)</legend>
+          <div class="alternancias" id="filtro-rpa"></div>
+        </fieldset>
+
+        <div class="controle">
+          <label class="legenda" for="filtro-bairro">Bairro</label>
+          <select id="filtro-bairro"></select>
+        </div>
+
+        <div class="controle controle-grupos" id="controle-grupos">
+          <span class="legenda" id="legenda-grupos">Tipo de serviço</span>
+          <button type="button" class="botao-grupos" id="botao-grupos" aria-expanded="false" aria-controls="painel-grupos" aria-describedby="legenda-grupos">Todos os tipos</button>
+          <div class="painel-grupos" id="painel-grupos" hidden>
+            <fieldset>
+              <legend class="visualmente-oculto">Tipos de serviço</legend>
+              <p class="painel-grupos-nota">Marque um ou mais. Ao lado, chamados na base completa.</p>
+              <div id="lista-grupos"></div>
+            </fieldset>
+            <div class="painel-grupos-rodape">
+              <button type="button" class="botao-texto" id="grupos-todos">Todos os tipos</button>
+              <button type="button" class="botao-borda" id="grupos-fechar">Fechar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filtros-rodape">
+        <ul class="etiquetas" id="etiquetas" aria-label="Filtros ativos"></ul>
+        <div class="acoes">
+          <button type="button" class="botao" id="limpar-filtros">Limpar filtros</button>
+          <button type="button" class="botao-borda" id="copiar-link">Copiar link deste recorte</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="visualmente-oculto" id="anuncio" aria-live="polite"></p>
+
+  <main id="conteudo" class="envelope" tabindex="-1">
+    <div class="estado-carga" id="estado-carga" role="status">Carregando os dados...</div>
+
+    <div class="estado-erro" id="estado-erro" role="alert" hidden>
+      <p>Não foi possível carregar os dados. Recarregue a página.</p>
+      <p class="detalhe" id="erro-detalhe"></p>
+    </div>
+
+    <p class="aviso" id="aviso-amostra" hidden></p>
+
+    <div class="estado-vazio" id="estado-vazio" hidden>
+      <p class="titulo">Nenhum chamado neste recorte.</p>
+      <p>Os filtros escolhidos não se cruzam em nenhum chamado. Tire algum filtro ou comece de novo.</p>
+      <button type="button" class="botao" id="vazio-limpar">Limpar filtros</button>
+    </div>
+
+    <div class="analise" id="analise" hidden>
+      <section class="secao" id="secao-mes" aria-labelledby="t-mes">
+        <header class="secao-cabeca">
+          <p class="rotulo">Volume por mês</p>
+          <h2 id="t-mes">Chamados abertos em cada mês, divididos em atendidos e em aberto</h2>
+          <p class="secao-n" id="n-mes"></p>
+        </header>
+        <ul class="legenda-grafico" aria-label="Legenda">
+          <li><span class="amostra amostra-atendido" aria-hidden="true"></span>Atendidos</li>
+          <li><span class="amostra amostra-aberto" aria-hidden="true"></span>Em aberto</li>
+          <li><span class="amostra amostra-parcial" aria-hidden="true"></span><span id="legenda-parcial">Mês parcial</span></li>
+        </ul>
+        <div class="grafico" id="grafico-mes"></div>
+        <p class="nota">Toque ou clique numa barra para ver só aquele mês; de novo, para voltar. No teclado, use as setas e Enter.</p>
+        <p class="leitura" id="leitura-mes"></p>
+        <details class="ver-tabela">
+          <summary>Ver tabela</summary>
+          <div id="tabela-mes"></div>
+        </details>
+      </section>
+
+      <section class="secao" id="secao-grupos" aria-labelledby="t-grupos">
+        <header class="secao-cabeca">
+          <p class="rotulo">Tipo de serviço</p>
+          <h2 id="t-grupos">Atendidos e em aberto em cada grupo de serviço</h2>
+          <p class="secao-n" id="n-grupos"></p>
+        </header>
+        <div id="grafico-grupos"></div>
+        <button type="button" class="botao-texto mais-itens" id="ver-todos-grupos" aria-expanded="false" aria-controls="grafico-grupos" hidden>Ver todos</button>
+        <p class="leitura" id="leitura-grupos"></p>
+        <details class="ver-tabela">
+          <summary>Ver tabela</summary>
+          <div id="tabela-grupos"></div>
+        </details>
+      </section>
+
+      <section class="secao" id="secao-bairros" aria-labelledby="t-bairros">
+        <header class="secao-cabeca">
+          <p class="rotulo">Bairros e regiões</p>
+          <h2 id="t-bairros">Onde os chamados se concentram, e quanto foi atendido em cada lugar</h2>
+        </header>
+        <div class="par-bairros">
+          <div class="bloco-bairros">
+            <div class="sub-cabeca">
+              <h3 id="t-bairros-lista">Os 15 bairros com mais chamados</h3>
+              <p class="secao-n" id="n-bairros"></p>
+            </div>
+            <p class="aviso-populacao">Ordenado pelo número de chamados, sem ajuste pela população de cada bairro.</p>
+            <div id="grafico-bairros"></div>
+            <p class="leitura" id="leitura-bairros"></p>
+            <details class="ver-tabela">
+              <summary>Ver tabela com todos os bairros</summary>
+              <div id="tabela-bairros"></div>
+            </details>
+          </div>
+          <div class="bloco-rpa">
+            <div class="sub-cabeca">
+              <h3 id="t-rpa">Por RPA (região político-administrativa)</h3>
+              <p class="secao-n" id="n-rpa"></p>
+            </div>
+            <div id="grafico-rpa"></div>
+            <p class="leitura" id="leitura-rpa"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao" id="secao-dias" aria-labelledby="t-dias">
+        <header class="secao-cabeca">
+          <p class="rotulo">Dias até a última situação</p>
+          <h2 id="t-dias">Quantos dias os chamados atendidos levaram até a última situação registrada</h2>
+        </header>
+        <p class="aviso" id="aviso-dias" hidden></p>
+        <div class="grade-dias">
+          <div>
+            <div class="bloco-medidas">
+              <dl class="medidas">
+                <div class="mediana"><dt>Mediana</dt><dd id="dias-mediana">3 dias</dd></div>
+                <div class="media"><dt>Média</dt><dd id="dias-media">20,1 dias</dd></div>
+              </dl>
+              <p class="leitura-escura" id="leitura-dias"></p>
+              <p class="secao-n" id="n-dias"></p>
+            </div>
+            <dl class="outras-medidas" id="outras-medidas"></dl>
+          </div>
+          <div>
+            <h3 class="sub-titulo-faixas" id="t-faixas">Distribuição por faixa de dias (só atendidos)</h3>
+            <p class="secao-n">Percentual dos atendidos e número de chamados em cada faixa.</p>
+            <div id="grafico-dias"></div>
+          </div>
+        </div>
+        <div class="explica">
+          <p>A coluna <code>DATA_ULT_SITUACAO</code> guarda a data da última mudança de situação do chamado, não a data em que o serviço foi concluído. Por isso a medida se chama dias até a última situação.</p>
+          <p>Só entram os chamados atendidos. Os chamados em aberto ficam fora da conta, então esse número não diz quanto espera quem ainda não foi atendido.</p>
+        </div>
+      </section>
+
+      <section class="secao" id="secao-anos" aria-labelledby="t-anos">
+        <header class="secao-cabeca">
+          <p class="rotulo">Ano de abertura</p>
+          <h2 id="t-anos">Comparação pelo ano em que o chamado foi aberto</h2>
+          <p class="secao-n" id="n-anos"></p>
+        </header>
+        <p class="aviso" id="aviso-anos" hidden></p>
+        <div id="tabela-anos"></div>
+        <p class="nota-forte">Chamados abertos mais recentemente tiveram menos tempo para mudar de situação, e <span id="ano-parcial-texto">2026 vai só até 19/06 (parcial)</span>.</p>
+        <p class="nota">Por isso a parcela em aberto tende a ser maior nos anos mais novos e os dias até a última situação tendem a ser menores. A tabela não permite concluir que o atendimento piorou ou melhorou. Clique no ano para filtrar o painel por ele.</p>
+      </section>
+
+      <section class="secao" id="secao-tratamento" aria-labelledby="t-tratamento">
+        <header class="secao-cabeca">
+          <p class="rotulo">Método</p>
+          <h2 id="t-tratamento">Como os dados foram tratados</h2>
+        </header>
+        <ol class="funil" id="funil" aria-label="Etapas do tratamento, da linha bruta ao chamado analisado"></ol>
+        <div class="texto-tratamento">
+          <p>Os três arquivos anuais publicados pela prefeitura (2024, 2025 e 2026) somam <strong data-tratamento="linhas_bronze">-</strong> linhas. A base não tem número do chamado. Quando um chamado muda de situação depois da virada do ano, ele volta no arquivo do ano mais novo; a deduplicação fica com a versão mais recente e remove <strong data-tratamento="versoes_antigas_removidas">-</strong> versões antigas, restando <strong data-tratamento="linhas_silver">-</strong> linhas.</p>
+          <p>Depois, <strong data-tratamento="fora_escopo_antigos">-</strong> chamados abertos antes de 2024 ficam fora. A análise usa <strong data-tratamento="linhas_gold">-</strong> chamados abertos de <span data-periodo="inicio">01/01/2024</span> a <span data-periodo="fim">19/06/2026</span>.</p>
+          <p>Só a situação "atendida" conta como atendida. Cadastrada, em preparação, em execução, com pendência, em fiscalização e em monitoramento contam como em aberto.</p>
+          <h3>Limites</h3>
+          <ul>
+            <li>A base não diz o motivo das diferenças entre serviços, bairros ou anos. O painel mostra as diferenças, não as causas.</li>
+            <li>"Atendida" é a situação registrada pelo sistema, não uma verificação do serviço na rua.</li>
+            <li>Sem número do chamado, a chave de deduplicação pode juntar pedidos iguais feitos por pessoas diferentes. Por isso repetições dentro do mesmo arquivo não são removidas.</li>
+            <li>Os bairros são comparados pelo número de chamados, sem ajuste pela população.</li>
+          </ul>
+          <p>Fonte: <a href="https://dados.recife.pe.gov.br/dataset/central-de-atendimento-de-servicos-da-emlurb-156" rel="noopener" id="link-fonte">Portal de Dados Abertos da Prefeitura do Recife, Central de Atendimento de Serviços da Emlurb 156</a><span id="baixado-em"></span>. Licença <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database License (ODbL)</a>; os dados derivados seguem a mesma licença.</p>
+          <p>Código do pipeline, dos testes e deste painel: <a href="https://github.com/wdenildo/recife-dados" rel="noopener">github.com/wdenildo/recife-dados</a>.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="envelope rodape-grade">
+      <div>
+        <p class="autoria">Wdenildo Júnior, <span>Analista de Dados</span></p>
+        <ul class="links-rodape">
+          <li><a href="https://github.com/wdenildo/recife-dados" rel="noopener">Repositório no GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/wdenildojunior" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+      <p class="pequeno">Dados abertos da Prefeitura do Recife, licença ODbL. Sem cookies e sem rastreamento.</p>
+    </div>
+  </footer>
+</body>
+</html>
